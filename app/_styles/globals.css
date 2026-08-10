@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --color-ink-950: #05060a;
+  --color-ink-900: #0a0c14;
+  --color-ink-800: #12141f;
+  --color-ink-700: #1b1e2c;
+  --color-ink-600: #2a2e42;
+  --color-ink-400: #565c7c;
+  --color-ink-200: #a6abc7;
+  --color-ink-100: #d7d9ea;
+  --color-ink-50: #f4f5fb;
+
+  --color-accent-400: #8f8bff;
+  --color-accent-500: #7c6bff;
+  --color-accent-600: #6249ff;
+
+  --color-lime-400: #c6ff5e;
+  --color-lime-500: #aef03b;
+}
+
+/*
+ * GSAP scroll-reveal targets are animated from a useEffect, which only
+ * fires after first paint. Pre-hiding them here avoids a flash of fully
+ * visible content snapping to hidden right before the reveal animation.
+ */
+[data-reveal] {
+  opacity: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink-950);
+  color: var(--color-ink-50);
+  font-family: var(--font-display);
+}
+
+::selection {
+  background-color: var(--color-lime-400);
+  color: var(--color-ink-950);
+}
+
+.text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-lime-400),
+    var(--color-accent-400) 65%
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
